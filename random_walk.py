@@ -36,17 +36,18 @@ def random_walk_1d(num_steps, D):
     
     return positions
 
-np.random.seed(0)
-x1 = random_walk_1d(1000, D=1.0)
-np.random.seed(0)
-x4 = random_walk_1d(1000, D=4.0)
-t = np.arange(1000) * dt
-plt.plot(t, x1, label='D=1.0')
-plt.plot(t, x4, label='D=4.0')
-plt.legend()
-plt.xlabel('Time')
-plt.ylabel('Position')
-plt.title('1D Random Walk (Brownian Motion)')
-plt.grid()
-plt.savefig('random_walk_D.png')  
-plt.show()  
+
+if __name__ == "__main__":
+    np.random.seed(0)
+    x1 = random_walk_1d(1000, D=1.0)
+    np.random.seed(0)
+    x4 = random_walk_1d(1000, D=4.0)
+    t = np.arange(1000) * dt
+    plt.plot(t, x1, label='D=1.0')
+    plt.plot(t, x4, label='D=4.0')
+    plt.legend()
+    plt.xlabel('Time')
+    plt.ylabel('Position')
+    plt.title('1D Random Walk (Brownian Motion)')
+    plt.grid()
+    plt.show()  
